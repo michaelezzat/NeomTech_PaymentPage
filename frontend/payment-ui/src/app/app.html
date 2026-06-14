@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="card">
+    <h1>Payment Request Builder</h1>
+    <p class="subtitle">Pick a method — each builds its own JSON shape. "language" is added to every request.</p>
+
+    <label>
+      Payment Method
+      <select [(ngModel)]="selectedMethod" (ngModelChange)="onMethodChange()">
+        @for (m of methods(); track m) {
+          <option [value]="m">{{ m }}</option>
+        }
+      </select>
+    </label>
+
+    <label>
+      {{ currentField().label }}
+      <input type="text" [(ngModel)]="fieldValue" [placeholder]="currentField().placeholder" />
+    </label>
+
+    <label>
+      Policy Amount
+      <input type="number" [(ngModel)]="amount" placeholder="1500" />
+    </label>
+
+    <label>
+      Language (common to all methods)
+      <select [(ngModel)]="language">
+        <option value="en">English (en)</option>
+        <option value="ar">Arabic (ar)</option>
+      </select>
+    </label>
+
+    <button (click)="submit()">Build Request</button>
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    @if (response(); as res) {
+      <div class="result">
+        <h2>Outgoing request for {{ res.method }}</h2>
+        <pre>{{ formatJson(res.request) }}</pre>
+      </div>
+    }
+  </div>
+</div>
